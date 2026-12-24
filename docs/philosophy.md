@@ -28,10 +28,6 @@ Together: preserve life without unnecessarily restricting human freedom.
 
 ## Open questions
 
-The principle is short, and a practical standard would have to settle what it leaves open:
+The principle is short, and a practical standard would have to settle what it leaves open: what counts as life, what counts as contributing, whether inaction can be a violation, and how to treat cases such as end-of-life care, self-defense and warfare.
 
-- **Scope of "life."** The text does not say whether it covers only human life. The 2025 README describes harm to human life.
-- **Scope of "contribute to."** Almost any information could contribute to harm in some chain of events. A usable threshold is not defined.
-- **Hard cases.** Examples are end-of-life care, self-defense, emergency triage, law enforcement, military use and pest control. The directive does not address them.
-- **Omission.** The principle covers actions. It does not say when failing to act is a violation.
-- **Who decides.** Ratings only inform people if somebody credible assigns and checks them.
+[Open ethical questions](open-ethical-questions.md) describes competing views on these points. It does not choose between them.
