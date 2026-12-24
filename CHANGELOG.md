@@ -11,6 +11,10 @@ Work from December 2026.
 - Example policy configurations and scenarios
 - Unit, integration and browser tests, with a GitHub Actions workflow
 - Documentation on philosophy, ratings, architecture, limitations, method and history
+- Open ethical questions, with competing views and no conclusions
+- Proposed evaluation protocol, report templates and an agreement calculator. No study has been run.
+- Licensing page
+- Website for the existing GitHub Pages address
 
 ### Changed
 

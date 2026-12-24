@@ -79,6 +79,7 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: .55rem .6rem .55rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
 thead th { font-weight: 600; }
 tr[data-current="true"] th { font-weight: 700; color: var(--green); }
+footer { color: var(--muted); padding-top: .5rem; }
 ul { margin: 0; padding-left: 1.2rem; color: var(--slate); }
 li + li { margin-top: .3rem; }
 #history li + li, .steps li + li { margin-top: 0; }

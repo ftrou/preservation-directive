@@ -4,14 +4,14 @@ These are research objectives, not commitments.
 
 ## 1. Settle the definitions
 
-- Define "life" and "contribute to," and address the [open questions](docs/philosophy.md#open-questions).
+- Define "life" and "contribute to," and address the [open ethical questions](docs/open-ethical-questions.md).
 - Decide whether "General Use" is a clear name for the most open level.
-- Confirm the license of the 2025 specification.
+- Settle the points in [licensing](docs/licensing.md#unresolved).
 - Invite written criticism from ethicists, safety researchers and affected communities.
 
 ## 2. Measure labeling errors
 
-- Build a scenario set with labels from several independent people, and report how often they disagree.
+- Review, register and run the proposed [evaluation protocol](docs/evaluation-protocol.md) with independent reviewers.
 - Measure how wrong labels change decisions.
 - Only then test automatic classifiers, reporting false positives and false negatives.
 
@@ -31,4 +31,4 @@ These are research objectives, not commitments.
 - Define what evidence a rating requires, and who may assign it.
 - Compare with existing AI governance frameworks.
 
-Items from the 2025 specification that remain unbuilt, such as the badge generator, public registry and TrustCore, wait on steps 1 to 4.
+Items from the 2025 specification that remain unbuilt, such as the badge generator, public registry and TrustCore, wait on steps 1 to 4. PyPI distribution and a dedicated domain are future possibilities, not current deliverables.

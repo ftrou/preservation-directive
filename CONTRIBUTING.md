@@ -3,6 +3,8 @@
 ## Useful contributions
 
 - Counterexamples: cases where the principle or a rating gives a bad or unclear answer
+- Corrections to how [open ethical questions](docs/open-ethical-questions.md) describes a view, especially from specialists
+- Review of the proposed [evaluation protocol](docs/evaluation-protocol.md)
 - Corrections to claims that go further than the evidence
 - Bugs, accessibility problems and missing tests
 
@@ -27,4 +29,4 @@ Edit `demo/src` and `src`, not `demo/index.html`, which is generated. Commit the
 - Do not add runtime dependencies or connect the demonstration to real devices, messages or services.
 - Say whether a statement is a proposal, an implemented control or a verified result.
 
-Contributions are made under the repository's [MIT License](LICENSE).
+Contributions are made under the repository's [MIT License](LICENSE). Changes to the 2025 specification are not accepted while its [license](docs/licensing.md) is unsettled.

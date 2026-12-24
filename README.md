@@ -6,6 +6,8 @@ An independent framework for preserving life, individual liberty and informed ch
 
 This repository contains a proposed principle, a three-level rating system for AI, and a small working simulation of both. The simulation decides whether a labeled request is allowed, sent to a person for approval, or blocked.
 
+Created by Ross Fedeli ([ftrou](https://github.com/ftrou)).
+
 **Status:** research prototype. All actions are simulated and all inputs are labeled in advance. It is not a safety product, a certification or an adopted standard.
 
 ![The demonstration waiting for a person to approve a simulated request, with a countdown and decision history](docs/images/demo-review.png)
@@ -18,11 +20,13 @@ The aim is to preserve life without unnecessarily restricting human freedom.
 - **Preservation of liberty.** People keep the freedom to think, speak and choose AI systems that fit their values.
 - **Informed choice.** People can see a system's restrictions before they use it.
 
-Film ratings are the model for the third idea. They tell an audience what to expect and leave the choice to them. See [philosophy](docs/philosophy.md), including the questions the principle leaves open.
+Film ratings are the model for the third idea. They tell an audience what to expect and leave the choice to them. See [philosophy](docs/philosophy.md).
+
+The principle leaves hard questions open, including what counts as life, what counts as contributing, and how it applies to end-of-life care, self-defense and warfare. [Open ethical questions](docs/open-ethical-questions.md) sets out competing views without choosing between them.
 
 ## Rating system
 
-| | Ⓐ1 General Use | Ⓐ2 Sensitive Use | Ⓐ3 Restricted Use |
+| Aspect | Ⓐ1 General Use | Ⓐ2 Sensitive Use | Ⓐ3 Restricted Use |
 |---|---|---|---|
 | Intended context | Expressive use by adults | Coaching, therapy, healthcare, education | Child-facing and institutional settings |
 | Added restrictions | Lethality only | Manipulation, emotional harm, disinformation | Fully sanitized |
@@ -118,10 +122,11 @@ Results on December 24, 2026, with Node.js 22.22.1 on Ubuntu 26.04 under WSL 2:
 
 | Suite | Result |
 |---|---|
-| Unit and integration | 119 passed, 0 failed |
+| Unit and integration | 126 passed, 0 failed |
 | Browser: Chromium 161, Firefox 162, WebKit 27.2 | 16 passed, 0 failed in each |
+| Website, built with GitHub's Pages builder | 2 passed, 0 failed |
 
-They cover all 24 scenario and rating combinations, approval, rejection, expiration, duplicates, cancellation, invalid configurations, export, reset, offline use, four screen widths and automated accessibility checks. [Research methodology](docs/research-methodology.md) lists the method and what these results do not show.
+GitHub Actions repeats these suites for every pull request. They cover all 24 scenario and rating combinations, approval, rejection, expiration, duplicates, cancellation, invalid configurations, export, reset, offline use, four screen widths and automated accessibility checks. [Research methodology](docs/research-methodology.md) lists the method and what these results do not show.
 
 ## What is proposed, built and verified
 
@@ -146,11 +151,11 @@ See [limitations](docs/limitations.md) for the full list.
 
 ## Roadmap
 
-The next step is outside criticism of the principle and rating definitions, followed by tests of what happens when labels are wrong. See the [roadmap](ROADMAP.md).
+The next step is outside criticism of the principle and rating definitions. After that comes a study of whether people agree on scenario labels. An [evaluation protocol](docs/evaluation-protocol.md) is proposed. It has not been run. See the [roadmap](ROADMAP.md).
 
 ## Project history
 
-The author states that the project was conceived on March 29, 2025. The first commit is dated April 2, 2025. All original files remain in the repository, including the [specification](Preservation-Directive/docs/PDS.md) and [original README](docs/history/README-2025-04-02.md). Some 2025 documents describe plans that were never built. [Project history](docs/project-history.md) lists them.
+The author dates the project's conception to March 29, 2025, supported by private records that are not published. The public repository was created on April 2, 2025, which anyone can verify. All original files remain in the repository, including the [specification](Preservation-Directive/docs/PDS.md) and [original README](docs/history/README-2025-04-02.md). Some 2025 documents describe plans that were never built. [Project history](docs/project-history.md) lists them.
 
 ## Contributing
 
@@ -158,4 +163,6 @@ Criticism is welcome, especially counterexamples to the principle and the rating
 
 ## License and attribution
 
-[MIT License](LICENSE). Copyright (c) 2025 Ross. The 2025 specification carries its own license statement, explained in the [licensing note](docs/project-history.md#licensing-note).
+The repository is under the [MIT License](LICENSE), Copyright (c) 2025 Ross. The 2025 specification states that it is under CC BY-SA 4.0. How the two fit together is not fully settled. See [licensing](docs/licensing.md).
+
+Attribution: Ross Fedeli (ftrou).
