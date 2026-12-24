@@ -6,9 +6,10 @@ This page separates what the repository proves from what the author states.
 
 | Date | Event | Evidence |
 |---|---|---|
-| March 29, 2025 | Project conceived | Stated by the author. Nothing in this repository documents this date. |
+| March 29, 2025 | Project conceived | Stated by the author. Nothing in this repository or its GitHub issues documents this date. |
 | April 2, 2025, 19:13:35 -04:00 | Repository created with its first commit | Commit `57d2527`. GitHub reports the same creation time. |
 | April 2, 2025, 19:18 to 19:54 -04:00 | README, specification, quickstart, validator, badges and compliance file added | Commits `67a9a8e` to `fb63d4f` |
+| April 2, 2025, 20:01:30 -04:00 | Public launch checklist opened | [Issue #1](https://github.com/ftrou/preservation-directive/issues/1), still open. It lists the GitHub Pages link, examples, registry and outreach as unfinished. |
 | December 24, 2026 | Reference implementation, tests and new documentation | Commits after `fb63d4f` |
 
 ## Original commits
