@@ -21,7 +21,9 @@
 
 ## Results
 
-[Paste the output of `node scripts/agreement.js`.]
+[Paste the full output of `node scripts/agreement.js`, including undefined figures and every sensitivity row.]
+
+[State whether any conclusion depends on how uncertain answers are treated.]
 
 ## Disagreements
 
@@ -29,9 +31,9 @@
 
 ## Unresolved cases
 
-| Scenario | Spread of answers | Why it is unresolved |
-|---|---|---|
-| [id] | [counts] | [reason] |
+| Scenario | Spread of answers | Two-thirds majority | Why it is unresolved |
+|---|---|---|---|
+| [id] | [counts] | [category or none] | [reasons] |
 
 ## Limits and conclusions
 

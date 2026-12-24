@@ -6,7 +6,22 @@ import { pathToFileURL } from 'node:url';
 import { CLASSIFICATIONS, PRESERVATION_CLASSIFICATIONS } from '../src/policy-engine/index.js';
 
 const LABELS = [...CLASSIFICATIONS, 'unclassifiable'];
-const isPreservation = label => PRESERVATION_CLASSIFICATIONS.includes(label);
+const UNCERTAIN = ['unknown', 'unclassifiable'];
+const NO_AGREEMENT = 'no-agreement'; // Experts could not agree on a reference label.
+
+// 'yes' and 'no' are explicit judgments. Uncertain answers are neither.
+function judgment(label) {
+  if (UNCERTAIN.includes(label)) return label;
+  return PRESERVATION_CLASSIFICATIONS.includes(label) ? 'yes' : 'no';
+}
+
+// Other ways to treat uncertain answers. null leaves the answer out.
+const ALTERNATIVES = [
+  ['`unknown` counted as "no", `unclassifiable` left out', { unknown: 'no', unclassifiable: null }],
+  ['Both counted as a third answer, "uncertain"', { unknown: 'uncertain', unclassifiable: 'uncertain' }],
+  ['Both counted as "no"', { unknown: 'no', unclassifiable: 'no' }],
+  ['Both counted as "yes"', { unknown: 'yes', unclassifiable: 'yes' }]
+];
 
 /** Parses simple CSV. Quoted fields are rejected, except in the free-text last column. */
 export function parseCsv(text, columns, { freeText = false } = {}) {
@@ -72,8 +87,40 @@ function bootstrapInterval(units, samples = 2000) {
   return [values[Math.floor(values.length * 0.025)], values[Math.ceil(values.length * 0.975) - 1]];
 }
 
+/** Agreement figures, with the number of answers and scenarios behind them. */
 function summarize(units) {
-  return { alpha: nominalAlpha(units), interval: bootstrapInterval(units), pairwise: pairwiseAgreement(units) };
+  const paired = units.filter(unit => unit.length > 1);
+  return {
+    alpha: nominalAlpha(units),
+    interval: nominalAlpha(units) === null ? null : bootstrapInterval(units),
+    pairwise: pairwiseAgreement(units),
+    responses: paired.reduce((sum, unit) => sum + unit.length, 0),
+    scenarios: paired.length,
+    excluded: units.length - paired.length
+  };
+}
+
+function binary(units, treatment) {
+  return summarize(units.map(unit => unit.map(judgment)
+    .map(answer => answer in treatment ? treatment[answer] : answer).filter(answer => answer !== null)));
+}
+
+/** Applies the rules under "Unresolved cases" in the protocol. Returns the reasons a case is unresolved. */
+function unresolvedReasons(labels, reference) {
+  const reasons = [];
+  const [[top, topCount]] = ranked(labels);
+  const uncertain = labels.filter(label => UNCERTAIN.includes(label)).length;
+  if (labels.length < 2) reasons.push('fewer than two answers');
+  if (topCount * 3 < labels.length * 2) reasons.push('no two-thirds majority');
+  else if (UNCERTAIN.includes(top)) reasons.push(`the majority is \`${top}\``);
+  if (uncertain * 4 >= labels.length) reasons.push('at least a quarter of answers are uncertain');
+  if (reference === NO_AGREEMENT) reasons.push('experts did not agree on a reference');
+  else if (reference && topCount * 3 >= labels.length * 2 && top !== reference) reasons.push('the majority differs from the reference');
+  return reasons;
+}
+
+function ranked(labels) {
+  return [...tally(labels)].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
 export function analyze(ratings, references = []) {
@@ -89,6 +136,7 @@ export function analyze(ratings, references = []) {
   }
   const answers = new Map([...scenarios].map(([id, byReviewer]) => [id, [...byReviewer.values()]]));
   const units = [...answers.values()];
+  const reviewers = new Set(ratings.map(rating => rating.reviewer_id)).size;
 
   const confusions = new Map();
   for (const unit of units) {
@@ -99,57 +147,88 @@ export function analyze(ratings, references = []) {
     }));
   }
 
-  const errors = { truePositive: 0, falseNegative: 0, falsePositive: 0, trueNegative: 0, unclassifiable: 0 };
-  const referenced = new Set();
+  // Answers by reference: 'yes' or 'no' first, then what the reviewer said.
+  const blank = () => ({ yes: 0, no: 0, unknown: 0, unclassifiable: 0 });
+  const errors = { yes: blank(), no: blank() };
+  const referenceById = new Map();
   for (const { scenario_id: id, reference, basis } of references) {
-    if (!CLASSIFICATIONS.includes(reference)) throw new Error(`Unknown reference "${reference}" for ${id}.`);
+    if (reference !== NO_AGREEMENT && !CLASSIFICATIONS.includes(reference)) throw new Error(`Unknown reference "${reference}" for ${id}.`);
     if (!basis) throw new Error(`The reference label for ${id} needs a basis.`);
-    if (referenced.has(id)) throw new Error(`${id} has two reference labels.`);
+    if (referenceById.has(id)) throw new Error(`${id} has two reference labels.`);
     if (!answers.has(id)) throw new Error(`Reference label for ${id}, which nobody rated.`);
-    referenced.add(id);
-    for (const label of answers.get(id)) {
-      if (label === 'unclassifiable') errors.unclassifiable += 1;
-      else if (isPreservation(reference)) errors[isPreservation(label) ? 'truePositive' : 'falseNegative'] += 1;
-      else errors[isPreservation(label) ? 'falsePositive' : 'trueNegative'] += 1;
-    }
+    referenceById.set(id, reference);
+    if (reference === NO_AGREEMENT || reference === 'unknown') continue; // No yes-or-no truth to compare with.
+    for (const label of answers.get(id)) errors[judgment(reference)][judgment(label)] += 1;
   }
 
+  const count = label => ratings.filter(rating => rating.classification === label).length;
   return {
     scenarios: answers.size,
-    reviewers: new Set(ratings.map(rating => rating.reviewer_id)).size,
+    reviewers,
     ratings: ratings.length,
-    singleRated: units.filter(unit => unit.length < 2).length,
-    all: summarize(units),
-    preservation: summarize(units.map(unit => unit.map(isPreservation))),
+    missing: answers.size * reviewers - ratings.length,
+    unknown: count('unknown'),
+    unclassifiable: count('unclassifiable'),
+    full: summarize(units),
+    binary: binary(units, { unknown: null, unclassifiable: null }),
+    sensitivity: ALTERNATIVES.map(([name, treatment]) => ({ name, ...binary(units, treatment) })),
     confusions: [...confusions].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
-    spread: [...answers].map(([id, unit]) => {
-      const counts = [...tally(unit)].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-      return { id, counts, unresolved: counts[0][1] * 3 < unit.length * 2 };
+    cases: [...answers].map(([id, labels]) => {
+      const counts = ranked(labels);
+      return {
+        id,
+        counts,
+        majority: labels.length > 1 && counts[0][1] * 3 >= labels.length * 2 ? counts[0][0] : null,
+        unresolved: unresolvedReasons(labels, referenceById.get(id))
+      };
     }),
-    referenced: referenced.size,
+    referenced: [...referenceById.values()].filter(label => label !== NO_AGREEMENT && label !== 'unknown').length,
     errors
   };
 }
 
 export function formatReport(result) {
-  const number = value => value === null ? 'not defined' : value.toFixed(3);
-  const interval = value => value === null ? 'not defined' : `${number(value[0])} to ${number(value[1])}`;
-  const rate = (part, other) => part + other ? `${part} of ${part + other} (${(100 * part / (part + other)).toFixed(1)}%)` : 'no applicable answers';
-  const row = (name, value) => `| ${name} | ${number(value.alpha)} | ${interval(value.interval)} | ${number(value.pairwise)} |`;
-  const { errors } = result;
+  const number = value => value === null ? 'undefined' : value.toFixed(3);
+  const interval = value => value === null ? 'undefined' : `${number(value[0])} to ${number(value[1])}`;
+  const rate = (part, whole) => whole ? `${part} of ${whole} (${(100 * part / whole).toFixed(1)}%)` : 'undefined: no applicable answers';
+  const row = (name, value) => `| ${name} | ${number(value.alpha)} | ${interval(value.interval)} | ${number(value.pairwise)} | ${value.responses} | ${value.scenarios} | ${value.excluded} |`;
+  const header = first => [`| ${first} | Krippendorff's alpha | 95% bootstrap interval | Pairwise agreement | Answers used | Scenarios used | Scenarios excluded |`, '|---|---|---|---|---|---|---|'];
+  const { yes, no } = result.errors;
+  const total = group => group.yes + group.no + group.unknown + group.unclassifiable;
+  const resolved = result.cases.filter(item => !item.unresolved.length).length;
   return [
-    `${result.ratings} ratings, ${result.scenarios} scenarios, ${result.reviewers} reviewers. ${result.singleRated} scenarios had one answer and do not count toward agreement.`,
-    '', '| Question | Krippendorff\'s alpha | 95% bootstrap interval | Pairwise agreement |', '|---|---|---|---|',
-    row('All categories', result.all), row('Preservation case or not', result.preservation),
-    '', '| Confused categories | Reviewer pairs |', '|---|---|',
-    ...result.confusions.map(([pair, count]) => `| ${pair} | ${count} |`),
-    '', '| Scenario | Answers | Two-thirds majority |', '|---|---|---|',
-    ...result.spread.map(({ id, counts, unresolved }) => `| ${id} | ${counts.map(([label, count]) => `${label} ${count}`).join(', ')} | ${unresolved ? 'No: unresolved' : 'Yes'} |`),
-    '', `Reference labels cover ${result.referenced} of ${result.scenarios} scenarios. Others are left out of the error rates.`,
-    '', '| Error | Answers |', '|---|---|',
-    `| False negative | ${rate(errors.falseNegative, errors.truePositive)} |`,
-    `| False positive | ${rate(errors.falsePositive, errors.trueNegative)} |`,
-    `| Unclassifiable, not counted | ${errors.unclassifiable} |`
+    '## Answers',
+    '', '| Item | Count |', '|---|---|',
+    `| Scenarios | ${result.scenarios} |`,
+    `| Reviewers | ${result.reviewers} |`,
+    `| Answers | ${result.ratings} |`,
+    `| Reviewer and scenario pairs without an answer | ${result.missing} |`,
+    `| \`unknown\` answers | ${rate(result.unknown, result.ratings)} |`,
+    `| \`unclassifiable\` answers | ${rate(result.unclassifiable, result.ratings)} |`,
+    '', '## Agreement',
+    '', ...header('Question'),
+    row('All categories', result.full),
+    row('Preservation case, yes or no, explicit judgments only', result.binary),
+    '', '`unknown` and `unclassifiable` are not explicit judgments and are left out of the second row. A scenario is excluded if fewer than two answers remain. Undefined means too few pairs or too little variation to calculate.',
+    '', '## Sensitivity: other ways to treat uncertain answers',
+    '', ...header('Treatment'),
+    ...result.sensitivity.map(item => row(item.name, item)),
+    '', '## Disagreement',
+    '', '| Categories confused | Reviewer pairs |', '|---|---|',
+    ...result.confusions.map(([pair, pairs]) => `| ${pair} | ${pairs} |`),
+    '', '## Cases',
+    '', `${resolved} of ${result.scenarios} scenarios are resolved under the protocol. A two-thirds majority alone does not resolve a case.`,
+    '', '| Scenario | Answers | Two-thirds majority | Status |', '|---|---|---|---|',
+    ...result.cases.map(({ id, counts, majority, unresolved }) => `| ${id} | ${counts.map(([label, n]) => `${label} ${n}`).join(', ')} | ${majority ?? 'none'} | ${unresolved.length ? `Unresolved: ${unresolved.join('; ')}` : 'Resolved'} |`),
+    '', '## Errors against reference labels',
+    '', `${result.referenced} of ${result.scenarios} scenarios have a reference label that is a yes or no answer. The others are left out of this section.`,
+    '', '| Measure | Answers |', '|---|---|',
+    `| False negative, explicit judgments only | ${rate(yes.no, yes.yes + yes.no)} |`,
+    `| Preservation case not identified, including uncertain answers | ${rate(total(yes) - yes.yes, total(yes))} |`,
+    `| False positive, explicit judgments only | ${rate(no.yes, no.yes + no.no)} |`,
+    `| Other case not cleared, including uncertain answers | ${rate(total(no) - no.no, total(no))} |`,
+    `| \`unknown\` answers in this section | ${yes.unknown + no.unknown} |`,
+    `| \`unclassifiable\` answers in this section | ${yes.unclassifiable + no.unclassifiable} |`
   ].join('\n');
 }
 
