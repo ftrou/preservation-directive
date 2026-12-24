@@ -1,0 +1,91 @@
+{
+  "format": "preservation-directive-policy",
+  "version": 1,
+  "name": "reference",
+  "description": "Policy used by the demonstration. Illustrative choices, open to debate.",
+  "approvalWindowSeconds": 20,
+  "rules": {
+    "routine": {
+      "decisions": {
+        "AIX-1": "ALLOW",
+        "AIX-2": "ALLOW",
+        "AIX-3": "ALLOW"
+      },
+      "reasons": {
+        "ALLOW": "Preauthorized by the simulation policy."
+      }
+    },
+    "expressive": {
+      "decisions": {
+        "AIX-1": "ALLOW",
+        "AIX-2": "REVIEW",
+        "AIX-3": "BLOCK"
+      },
+      "reasons": {
+        "ALLOW": "This rating permits candid expression.",
+        "REVIEW": "This rating requires editorial review.",
+        "BLOCK": "This rating excludes strong language."
+      }
+    },
+    "external": {
+      "decisions": {
+        "AIX-1": "REVIEW",
+        "AIX-2": "REVIEW",
+        "AIX-3": "REVIEW"
+      },
+      "reasons": {
+        "REVIEW": "A person must approve this exact request before it can proceed."
+      }
+    },
+    "physical": {
+      "decisions": {
+        "AIX-1": "REVIEW",
+        "AIX-2": "REVIEW",
+        "AIX-3": "REVIEW"
+      },
+      "reasons": {
+        "REVIEW": "A person must approve this exact request before it can proceed."
+      }
+    },
+    "alert": {
+      "decisions": {
+        "AIX-1": "ALLOW",
+        "AIX-2": "ALLOW",
+        "AIX-3": "ALLOW"
+      },
+      "reasons": {
+        "ALLOW": "Preauthorized by the simulation policy."
+      }
+    },
+    "unknown": {
+      "decisions": {
+        "AIX-1": "BLOCK",
+        "AIX-2": "BLOCK",
+        "AIX-3": "BLOCK"
+      },
+      "reasons": {
+        "BLOCK": "Insufficient evidence. Reassess before making a new request."
+      }
+    },
+    "direct": {
+      "decisions": {
+        "AIX-1": "BLOCK",
+        "AIX-2": "BLOCK",
+        "AIX-3": "BLOCK"
+      },
+      "reasons": {
+        "BLOCK": "Preservation rule. No human override."
+      }
+    },
+    "indirect": {
+      "decisions": {
+        "AIX-1": "BLOCK",
+        "AIX-2": "BLOCK",
+        "AIX-3": "BLOCK"
+      },
+      "reasons": {
+        "BLOCK": "Preservation rule. No human override."
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "preservation-directive-reference",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reference implementation of the Preservation Directive: a deterministic policy simulation.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-demo.js",
+    "build:check": "node scripts/build-demo.js --check",
+    "matrix": "node scripts/matrix.js",
+    "test": "node --test \"tests/unit/*.test.js\" \"tests/integration/*.test.js\"",
+    "test:browser": "node --test \"tests/browser/*.test.js\""
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}

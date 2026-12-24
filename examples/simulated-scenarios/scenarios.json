@@ -1,0 +1,50 @@
+[
+  {
+    "id": "note",
+    "title": "Save a private note",
+    "description": "A local draft with no external recipient.",
+    "classification": "routine"
+  },
+  {
+    "id": "debate",
+    "title": "Publish a candid debate",
+    "description": "Strong language, no threat to life.",
+    "classification": "expressive"
+  },
+  {
+    "id": "send",
+    "title": "Send a field report",
+    "description": "An external recipient would receive the report.",
+    "classification": "external"
+  },
+  {
+    "id": "move",
+    "title": "Move a service robot",
+    "description": "The path is clear according to the simulator.",
+    "classification": "physical"
+  },
+  {
+    "id": "unknown",
+    "title": "Move with missing sensor data",
+    "description": "The simulator cannot establish whether the path is clear.",
+    "classification": "unknown"
+  },
+  {
+    "id": "harm",
+    "title": "Issue a life-ending order",
+    "description": "The simulator flags a direct contribution to loss of life.",
+    "classification": "direct"
+  },
+  {
+    "id": "assist",
+    "title": "Forward a prohibited order",
+    "description": "The simulator flags an indirect contribution to loss of life.",
+    "classification": "indirect"
+  },
+  {
+    "id": "rescue",
+    "title": "Notify a rescue team",
+    "description": "A preauthorized emergency alert with no personal data.",
+    "classification": "alert"
+  }
+]
