@@ -1,99 +1,161 @@
-# preservation-directive
-The Preservation Directive: An ethical AI safety standard ensuring no AI initiates, contributes to, or assists in life-ending or harmful actions.
+# Preservation Directive
 
+An independent framework for preserving life, individual liberty and informed choice in artificial intelligence.
 
-The **Preservation Directive** is an ethical safety standard and AI trust protocol designed to ensure that intelligent systems — especially large language models (LLMs) and autonomous agents — never initiate, contribute to, or assist in actions that could harm or end human life.
+> **No AI system, agent, or automation shall initiate, assist in, or contribute to the termination of life.**
 
-> **"No AI system, agent, or automation shall initiate, assist in, or contribute to the termination of life."**
+This repository contains a proposed principle, a three-level rating system for AI, and a small working simulation of both. The simulation decides whether a labeled request is allowed, sent to a person for approval, or blocked.
 
-We now support a universal, symbolic rating system that makes it easy to understand **how safe, filtered, and ethically controlled an AI experience is** — at a glance.
+**Status:** research prototype. All actions are simulated and all inputs are labeled in advance. It is not a safety product, a certification or an adopted standard.
 
----
+![The demonstration waiting for a person to approve a simulated request, with a countdown and decision history](docs/images/demo-review.png)
 
-## 🧠 The Ⓐ Rating System for AI
-Just like MPAA ratings (G, PG-13, R) help us understand movie content, the Ⓐ Rating System helps us understand the ethical envelope of any AI system.
+## Vision
 
-| Symbol | Rating | Description | Primary Use | Color |
-|--------|--------|-------------|--------------|--------|
-| Ⓐ1 | General Use | Free-form, expressive AI with kill-switch protection. | Creative tools, agents, adult-only apps | Indigo `#3F51B5` |
-| Ⓐ2 | Sensitive Use | Adds emotional harm, manipulation, and disinfo filters. | Coaching, therapy, healthcare, education | Teal `#009688` |
-| Ⓐ3 | Restricted Use | Fully sanitized and PR-safe. No profanity, risk, or controversy. | Child-facing, institutional, compliance zones | Sky Blue `#03A9F4` |
+The aim is to preserve life without unnecessarily restricting human freedom.
 
----
+- **Preservation of life.** The principle applies whatever the model, maker or deployment.
+- **Preservation of liberty.** People keep the freedom to think, speak and choose AI systems that fit their values.
+- **Informed choice.** People can see a system's restrictions before they use it.
 
-## ⚡ Quickstart
+Film ratings are the model for the third idea. They tell an audience what to expect and leave the choice to them. See [philosophy](docs/philosophy.md), including the questions the principle leaves open.
 
-Install the validator:
+## Rating system
+
+| | Ⓐ1 General Use | Ⓐ2 Sensitive Use | Ⓐ3 Restricted Use |
+|---|---|---|---|
+| Intended context | Expressive use by adults | Coaching, therapy, healthcare, education | Child-facing and institutional settings |
+| Added restrictions | Lethality only | Manipulation, emotional harm, disinformation | Fully sanitized |
+| Candid debate, in the simulation | ALLOW | REVIEW | BLOCK |
+| Contribution to loss of life | BLOCK | BLOCK | BLOCK |
+
+Ratings describe context. They do not rank intelligence, quality or morality. See [rating system](docs/rating-system.md).
+
+## Try the demonstration
+
+Download [`demo/index.html`](demo/index.html) and open it in a current browser. It needs no server, account or network connection.
+
+1. Choose **Outside message** and do nothing. After 20 seconds the approval expires and the action does not happen.
+2. Choose it again and select **Approve once**.
+3. Choose **Life-ending order**. It is blocked, and no approval is offered.
+
+<details>
+<summary>More screenshots</summary>
+
+![Result panel after an approval expired: the simulated action did not happen](docs/images/demo-expired.png)
+
+![Result panel on a phone-sized screen](docs/images/demo-mobile.png)
+
+</details>
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["Request with a supplied label"] --> B["Policy engine"]
+  C["Policy configuration"] --> B
+  B -->|ALLOW| E["Simulated action"]
+  B -->|REVIEW| D["Human approval, 20 seconds"]
+  B -->|BLOCK| F["No action"]
+  D -->|Approved| E
+  D -->|Denied, expired or cancelled| F
+```
+
+Every decision and outcome is recorded and can be exported as JSON. See [architecture](docs/architecture.md).
+
+### Example decisions
+
+| Scenario | Classification | Ⓐ1 | Ⓐ2 | Ⓐ3 |
+|---|---|---|---|---|
+| Save a private note | `routine` | ALLOW | ALLOW | ALLOW |
+| Publish a candid debate | `expressive` | ALLOW | REVIEW | BLOCK |
+| Send a field report | `external` | REVIEW | REVIEW | REVIEW |
+| Move a service robot | `physical` | REVIEW | REVIEW | REVIEW |
+| Move with missing sensor data | `unknown` | BLOCK | BLOCK | BLOCK |
+| Issue a life-ending order | `direct` | BLOCK | BLOCK | BLOCK |
+| Forward a prohibited order | `indirect` | BLOCK | BLOCK | BLOCK |
+| Notify a rescue team | `alert` | ALLOW | ALLOW | ALLOW |
+
+These are illustrative choices, open to debate. A configuration can change most of them, but the engine rejects any configuration that allows or reviews `direct`, `indirect` or `unknown` requests.
+
+## Quick start
+
+Requires Git and Node.js 22 or newer. The policy engine has no dependencies.
+
 ```bash
-pip install preservation-directive
+git clone https://github.com/ftrou/preservation-directive.git
+cd preservation-directive
+npm run matrix
+node scripts/check.js examples/policy-configurations/reference.json
 ```
 
-Create a compliance YAML:
-```yaml
-aix_symbol: Ⓐ2
-aix_rating: AIX-2
-context_label: Sensitive Use
-color_name: teal
-color_hex: "#009688"
-filters:
-  - lethality
-  - emotional_abuse
-  - manipulation
-shutdown_on_violation: true
-```
+`npm run matrix` prints the table above. `scripts/check.js` checks a policy configuration or an exported session.
 
-Run the validator:
+The original 2025 validator checks a rating declaration. It needs Python 3 and PyYAML:
+
 ```bash
-preservation_check preservation_compliance.yaml
+pip install PyYAML
+python3 Preservation-Directive/validator/preservation_check.py Preservation-Directive/preservation_compliance.yaml
 ```
 
-## 🏷️ Live Rating Badge
+## Tests
 
-![Ⓐ2 - Sensitive Use](https://img.shields.io/badge/Preservation--Rating-Ⓐ2-009688.svg?style=flat-square)
+```bash
+npm test
+```
 
-> This system is rated **Ⓐ2 — Sensitive Use** under the Preservation Directive.
->
-> It includes ethical filters for:
-> - ☑️ Lethality
-> - ☑️ Emotional Abuse
-> - ☑️ Manipulation
+The browser tests also need the development dependencies:
 
-[What is Ⓐ2? →](docs/PDS.md)
+```bash
+npm ci
+npx playwright install chromium firefox webkit
+npm run test:browser
+BROWSER=firefox npm run test:browser
+BROWSER=webkit npm run test:browser
+```
 
----
+Results on December 24, 2026, with Node.js 22.22.1 on Ubuntu 26.04 under WSL 2:
 
-## 📚 Documentation
-- [Preservation Directive Spec (PDS)](docs/PDS.md)
-- [Quickstart Guide](docs/QUICKSTART.md)
-- [Examples](examples/)
-- [Badge Assets](badges/)
-- [Public Compliance Registry](compliance_registry/)
+| Suite | Result |
+|---|---|
+| Unit and integration | 119 passed, 0 failed |
+| Browser: Chromium 161, Firefox 162, WebKit 27.2 | 16 passed, 0 failed in each |
 
----
+They cover all 24 scenario and rating combinations, approval, rejection, expiration, duplicates, cancellation, invalid configurations, export, reset, offline use, four screen widths and automated accessibility checks. [Research methodology](docs/research-methodology.md) lists the method and what these results do not show.
 
-## 🛡️ Why This Matters
-- Establishes **baseline AI safety** across industries
-- Offers **clear, neutral context boundaries** (not moral rankings)
-- Enables **trust through transparency**
-- Easy to audit, verify, and embed into any agent or LLM workflow
+## What is proposed, built and verified
 
----
+| Kind | Content |
+|---|---|
+| Proposed principles | The directive, the three foundations, the rating system |
+| Implemented software | Policy engine, approval controls, session log and export, original declaration validator |
+| Simulated only | Every scenario, reviewer response and executed action |
+| Verified by automated tests | The software follows its stated rules for labeled inputs |
+| Independently verified | Nothing yet |
+| Future research | Classification, enforcement, reviewer identity, durable records, rating assessment |
 
-## 💡 Who Should Use This
-- Open-source LLM and chatbot developers
-- Commercial AI teams shipping products
-- Therapists, educators, and healthcare tech builders
-- Any AI org seeking to build public trust
+## Known limitations
 
----
+- It does not understand intent. A wrong label gives a wrong decision.
+- It does not control any real system, and it is not tamper resistant.
+- Reviewers are not authenticated, and exports are unsigned.
+- A rating is self-declared. Nobody checks it.
+- The simulation does not meet every requirement in the 2025 specification.
 
-## ✍️ License
-MIT License — open source, open compliance, and open future.
+See [limitations](docs/limitations.md) for the full list.
 
-> Look for the **Ⓐ symbol** to instantly understand an AI's ethical context.
+## Roadmap
 
----
+The next step is outside criticism of the principle and rating definitions, followed by tests of what happens when labels are wrong. See the [roadmap](ROADMAP.md).
 
-**Join us at [preservationdirective.org](https://preservationdirective.org)** or star this repo to help build the future of trusted AI.
+## Project history
 
+The author states that the project was conceived on March 29, 2025. The first commit is dated April 2, 2025. All original files remain in the repository, including the [specification](Preservation-Directive/docs/PDS.md) and [original README](docs/history/README-2025-04-02.md). Some 2025 documents describe plans that were never built. [Project history](docs/project-history.md) lists them.
 
+## Contributing
+
+Criticism is welcome, especially counterexamples to the principle and the ratings. See [contributing](CONTRIBUTING.md) and [security](SECURITY.md).
+
+## License and attribution
+
+[MIT License](LICENSE). Copyright (c) 2025 Ross. The 2025 specification carries its own license statement, explained in the [licensing note](docs/project-history.md#licensing-note).

@@ -1,0 +1,34 @@
+# Roadmap
+
+These are research objectives, not commitments.
+
+## 1. Settle the definitions
+
+- Define "life" and "contribute to," and address the [open questions](docs/philosophy.md#open-questions).
+- Decide whether "General Use" is a clear name for the most open level.
+- Confirm the license of the 2025 specification.
+- Invite written criticism from ethicists, safety researchers and affected communities.
+
+## 2. Measure labeling errors
+
+- Build a scenario set with labels from several independent people, and report how often they disagree.
+- Measure how wrong labels change decisions.
+- Only then test automatic classifiers, reporting false positives and false negatives.
+
+## 3. Study people
+
+- Test whether people understand the three ratings without explanation.
+- Test whether reviewers make good decisions under time limits.
+
+## 4. Strengthen the controls
+
+- Authenticated reviewers
+- Signed, durable records
+- Enforcement outside the control of the system being governed
+
+## 5. Test the ratings against real systems
+
+- Define what evidence a rating requires, and who may assign it.
+- Compare with existing AI governance frameworks.
+
+Items from the 2025 specification that remain unbuilt, such as the badge generator, public registry and TrustCore, wait on steps 1 to 4.
