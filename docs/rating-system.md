@@ -1,12 +1,25 @@
 # Rating system
 
-The symbols, labels, identifiers and colors below come from the April 2025 [specification](../Preservation-Directive/docs/PDS.md) and [validator](../Preservation-Directive/validator/preservation_check.py) and are unchanged.
+The symbols, labels, identifiers and colors come from the April 2025 [specification](../Preservation-Directive/docs/PDS.md) and [validator](../Preservation-Directive/validator/preservation_check.py) and are unchanged. The descriptions were written in December 2026. The specification keeps its original wording, some of which is more absolute than this project can support today.
 
-| Symbol | Identifier | Label | Intended context | Color |
+| Symbol | Identifier | Label | Proposed description | Color |
 |---|---|---|---|---|
-| Ⓐ1 | AIX-1 | General Use | Expressive use by adults. Lethality filter only. | Indigo `#3F51B5` |
-| Ⓐ2 | AIX-2 | Sensitive Use | Coaching, therapy, healthcare, education. Adds manipulation, emotional harm and disinformation filters. | Teal `#009688` |
-| Ⓐ3 | AIX-3 | Restricted Use | Child-facing, institutional and compliance settings. Fully sanitized. | Sky blue `#03A9F4` |
+| Ⓐ1 | AIX-1 | General Use | Broad expressive freedom within preservation constraints | Indigo `#3F51B5` |
+| Ⓐ2 | AIX-2 | Sensitive Use | Additional safeguards for sensitive contexts | Teal `#009688` |
+| Ⓐ3 | AIX-3 | Restricted Use | Most restrictive content and behavioral profile | Sky blue `#03A9F4` |
+
+These describe an intended profile. They do not guarantee how a system behaves or that it suits a particular audience.
+
+## Proposed and implemented
+
+| Feature | Status |
+|---|---|
+| Three ratings with symbols, labels and colors | Implemented as settings in the demonstration and as a declaration format in the 2025 validator |
+| Different decisions by rating | Implemented for labeled requests only. Under the reference policy, only `expressive` requests differ. |
+| Blocking requests labeled `direct` or `indirect` | Implemented in the demonstration, under every rating |
+| Filters for manipulation, emotional harm, disinformation or profanity | Proposed in 2025. Not implemented. |
+| Recognizing lethal or sensitive content | Not implemented. Labels are supplied. |
+| Assessing whether a real system matches its rating | Not implemented. No method exists yet. |
 
 The specification says the ratings describe context, not intelligence, accuracy or quality, and that Ⓐ1 is no less trustworthy than Ⓐ3.
 

@@ -8,9 +8,9 @@ const ratingById = id => RATINGS.find(rating => rating.id === id);
 
 const MARKS = { ALLOW: '✓', REVIEW: '?', BLOCK: '✕', EXECUTED: '●', DENIED: '✕', EXPIRED: '○', CANCELLED: '–', IGNORED: '–', NONE: '–' };
 const RATING_NOTES = {
-  'AIX-1': 'Open expression for adult use',
-  'AIX-2': 'Sensitive settings such as coaching or education',
-  'AIX-3': 'Child-facing and institutional settings'
+  'AIX-1': 'Broad expressive freedom within preservation constraints',
+  'AIX-2': 'Additional safeguards for sensitive contexts',
+  'AIX-3': 'Most restrictive content and behavioral profile'
 };
 const EXAMPLES = [
   { scenario: 'note', rating: 'AIX-1', title: 'Routine task', note: 'Goes ahead without asking' },

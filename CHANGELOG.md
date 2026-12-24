@@ -25,6 +25,11 @@ Work from December 2026.
 - An approval now expires if the clock fails or moves backwards. Before, it could still execute.
 - A review replaced by a new request now records the correct reason.
 
+### Corrected during review
+
+- The agreement calculator no longer counts `unknown` or `unclassifiable` answers as "no." It reports them separately, with a sensitivity analysis, and separates a two-thirds majority from a resolved case.
+- Rating descriptions no longer imply guaranteed behavior, and proposed features are marked apart from implemented ones. The 2025 specification keeps its original wording.
+
 ## April 2, 2025
 
 - Original README, specification, quickstart, validator, compliance file and badges. This version was not tagged or released.

@@ -26,14 +26,17 @@ The principle leaves hard questions open, including what counts as life, what co
 
 ## Rating system
 
-| Aspect | Ⓐ1 General Use | Ⓐ2 Sensitive Use | Ⓐ3 Restricted Use |
-|---|---|---|---|
-| Intended context | Expressive use by adults | Coaching, therapy, healthcare, education | Child-facing and institutional settings |
-| Added restrictions | Lethality only | Manipulation, emotional harm, disinformation | Fully sanitized |
-| Candid debate, in the simulation | ALLOW | REVIEW | BLOCK |
-| Contribution to loss of life | BLOCK | BLOCK | BLOCK |
+| Rating | Proposed description | In the demonstration: a candid debate |
+|---|---|---|
+| Ⓐ1 General Use | Broad expressive freedom within preservation constraints | ALLOW |
+| Ⓐ2 Sensitive Use | Additional safeguards for sensitive contexts | REVIEW |
+| Ⓐ3 Restricted Use | Most restrictive content and behavioral profile | BLOCK |
 
-Ratings describe context. They do not rank intelligence, quality or morality. See [rating system](docs/rating-system.md).
+**Proposed:** the descriptions, and content safeguards such as filters for manipulation or disinformation. No such filter is implemented.
+
+**Implemented in the demonstration:** a fixed decision for each labeled request. Under the reference policy, the three ratings differ only for requests labeled `expressive`. Requests labeled as contributing to loss of life are blocked under all three.
+
+Ratings describe intended context. They do not guarantee behavior or rank intelligence, quality or morality. See [rating system](docs/rating-system.md).
 
 ## Try the demonstration
 
@@ -122,7 +125,7 @@ Results on December 24, 2026, with Node.js 22.22.1 on Ubuntu 26.04 under WSL 2:
 
 | Suite | Result |
 |---|---|
-| Unit and integration | 126 passed, 0 failed |
+| Unit and integration | 134 passed, 0 failed |
 | Browser: Chromium 161, Firefox 162, WebKit 27.2 | 16 passed, 0 failed in each |
 | Website, built with GitHub's Pages builder | 2 passed, 0 failed |
 

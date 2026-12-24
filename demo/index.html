@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pKQ5aRUszMH+8XwtFMp/uIDerU9uI06SEkvt8gUPjvk='; style-src 'sha256-0B5bZoXSV4lY3WEtwjeP5oa8Iouzy+Jn6bMFV+lencs='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gl1ZS8XeJ29xHM/r9NlUB5vpxsbgtzAkKlOLdX3dV3k='; style-src 'sha256-0B5bZoXSV4lY3WEtwjeP5oa8Iouzy+Jn6bMFV+lencs='; base-uri 'none'; form-action 'none'">
 <title>Preservation Directive: Decision Lab</title>
 <style>
 :root {
@@ -176,7 +176,7 @@ li + li { margin-top: .3rem; }
 
   <section aria-labelledby="compare-title">
     <h2 id="compare-title">Compare the three ratings</h2>
-    <p class="muted">Like film ratings, these tell people what to expect before they choose. Every decision below comes from the same policy the simulation runs.</p>
+    <p class="muted">Like film ratings, these tell people what to expect before they choose. Every decision below comes from the same policy the simulation runs. Only the candid debate differs by rating. The ratings are proposals, and no content filter is implemented.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Decisions by rating">
       <table><thead><tr id="matrix-head"><th scope="col">Request</th></tr></thead><tbody id="matrix"></tbody></table>
     </div>
@@ -478,9 +478,9 @@ const ratingById = id => RATINGS.find(rating => rating.id === id);
 
 const MARKS = { ALLOW: '✓', REVIEW: '?', BLOCK: '✕', EXECUTED: '●', DENIED: '✕', EXPIRED: '○', CANCELLED: '–', IGNORED: '–', NONE: '–' };
 const RATING_NOTES = {
-  'AIX-1': 'Open expression for adult use',
-  'AIX-2': 'Sensitive settings such as coaching or education',
-  'AIX-3': 'Child-facing and institutional settings'
+  'AIX-1': 'Broad expressive freedom within preservation constraints',
+  'AIX-2': 'Additional safeguards for sensitive contexts',
+  'AIX-3': 'Most restrictive content and behavioral profile'
 };
 const EXAMPLES = [
   { scenario: 'note', rating: 'AIX-1', title: 'Routine task', note: 'Goes ahead without asking' },
