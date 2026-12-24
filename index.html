@@ -1,0 +1,89 @@
+---
+layout: default
+---
+<section class="hero">
+  <h1>Preservation Directive</h1>
+  <p class="lead">An independent framework for preserving life, individual liberty and informed choice in artificial intelligence.</p>
+  <blockquote>No AI system, agent, or automation shall initiate, assist in, or contribute to the termination of life.</blockquote>
+  <p class="actions"><a class="button" href="demo/index.html">Open the demonstration</a> <a href="docs/open-ethical-questions.html">Read the open questions</a></p>
+  <p class="status">Research prototype. All actions are simulated, and every request is labeled in advance.</p>
+</section>
+
+<section>
+  <h2>Three foundations</h2>
+  <div class="three">
+    <div><h3>Preservation of life</h3><p>One ethical limit that applies whatever the model, its maker, how it is deployed or what its user prefers.</p></div>
+    <div><h3>Preservation of liberty</h3><p>People keep intellectual freedom, freedom of expression and the ability to choose AI systems that fit their values.</p></div>
+    <div><h3>Informed choice</h3><p>As with film ratings, people can see what a system restricts before they use it, and then decide for themselves.</p></div>
+  </div>
+  <p><a href="docs/philosophy.html">Read the philosophy</a></p>
+</section>
+
+<section>
+  <h2>A rating for AI systems</h2>
+  <p>Three ratings describe the setting an AI system is meant for. They do not rank intelligence, quality or morality. The rule on loss of life is the same in all three.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Rating comparison">
+  <table>
+    <thead><tr><th scope="col">Rating</th><th scope="col">Meant for</th><th scope="col">Added restrictions</th><th scope="col">Example: a candid debate</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="symbol a1">Ⓐ1</span> General Use</th><td>Expressive use by adults</td><td>Lethality only</td><td>Allowed</td></tr>
+      <tr><th scope="row"><span class="symbol a2">Ⓐ2</span> Sensitive Use</th><td>Coaching, therapy, healthcare, education</td><td>Manipulation, emotional harm, disinformation</td><td>A person reviews it</td></tr>
+      <tr><th scope="row"><span class="symbol a3">Ⓐ3</span> Restricted Use</th><td>Child-facing and institutional settings</td><td>Fully sanitized</td><td>Blocked</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Ratings are self-declared today. No outside body assigns or checks them. <a href="docs/rating-system.html">How the ratings work</a></p>
+</section>
+
+<section class="split">
+  <div>
+    <h2>See it decide</h2>
+    <p>The demonstration takes a labeled request and allows it, blocks it or asks a person. If nobody answers within 20 seconds, the action does not happen.</p>
+    <p>It runs in the browser and controls nothing in the real world.</p>
+    <p class="actions"><a class="button" href="demo/index.html">Open the demonstration</a></p>
+  </div>
+  <a class="shot" href="demo/index.html"><img src="docs/images/demo-review.png" width="1280" height="1340" alt="The demonstration waiting for a person to approve a request, with 14 seconds left"></a>
+</section>
+
+<section>
+  <h2>What has been tested, and what has not</h2>
+  <div class="two">
+    <div><h3>Tested</h3><ul>
+      <li>The software follows its stated rules for all 24 scenario and rating combinations.</li>
+      <li>Late, duplicate and cancelled approvals do not execute.</li>
+      <li>The demonstration works offline in Chromium, Firefox and WebKit.</li>
+    </ul></div>
+    <div><h3>Not shown</h3><ul>
+      <li>That software can judge intent. A wrong label gives a wrong decision.</li>
+      <li>That any real AI system is safe, or follows its rating.</li>
+      <li>That people agree on the labels. A study is proposed but has not been run.</li>
+    </ul></div>
+  </div>
+  <p>Nobody outside the project has verified these results. <a href="docs/research-methodology.html">Method and results</a></p>
+</section>
+
+<section>
+  <h2>Documentation</h2>
+  <ul class="links">
+    <li><a href="docs/philosophy.html">Philosophy</a><span>The principle and its three foundations</span></li>
+    <li><a href="docs/open-ethical-questions.html">Open ethical questions</a><span>Competing views on eight questions and seven cases</span></li>
+    <li><a href="docs/rating-system.html">Rating system</a><span>Symbols, contexts and interpretation</span></li>
+    <li><a href="docs/architecture.html">Architecture</a><span>How the software is built</span></li>
+    <li><a href="docs/research-methodology.html">Research methodology</a><span>What was tested, how, and the results</span></li>
+    <li><a href="docs/evaluation-protocol.html">Evaluation protocol</a><span>A proposed study of human agreement</span></li>
+    <li><a href="docs/limitations.html">Limitations</a><span>What the prototype cannot do or show</span></li>
+    <li><a href="ROADMAP.html">Roadmap</a><span>Research objectives</span></li>
+    <li><a href="Preservation-Directive/docs/PDS.html">2025 specification</a><span>Original draft, kept without edits</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Project history</h2>
+  <p>Ross Fedeli dates the idea to March 29, 2025, from private records. The public repository was created on April 2, 2025, which anyone can verify. The working demonstration was added in December 2026. <a href="docs/project-history.html">Full history</a></p>
+</section>
+
+<section class="invite">
+  <h2>Tell us where this is wrong</h2>
+  <p>The most useful response is a concrete case where the principle or a rating gives a bad or unclear answer. Ethicists, clinicians, engineers, lawyers and people affected by these systems are all welcome.</p>
+  <p class="actions"><a class="button" href="https://github.com/ftrou/preservation-directive/issues">Open an issue on GitHub</a> <a href="https://github.com/ftrou/preservation-directive/blob/main/CONTRIBUTING.md">How to contribute</a></p>
+</section>

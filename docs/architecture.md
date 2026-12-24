@@ -2,26 +2,14 @@
 
 The reference implementation is plain JavaScript with no runtime dependencies. It runs in Node.js and as one offline HTML file.
 
-```mermaid
-flowchart LR
-  A["Request with a supplied label"] --> B["Policy engine"]
-  C["Policy configuration"] --> B
-  B -->|ALLOW| E["Simulated action"]
-  B -->|REVIEW| D["Approval controls"]
-  B -->|BLOCK| F["No action"]
-  D -->|Approved in time| E
-  D -->|Denied, expired or cancelled| F
-  B --> G["Audit log"]
-  D --> G
-  G --> H["JSON export"]
-```
+![Diagram. The policy engine reads a labeled request and the policy configuration. ALLOW leads to the simulated action, REVIEW to the approval controls and BLOCK to no action. Approval in time leads to the action. Denial, expiry or cancellation leads to no action. The engine and approval controls write to the audit log, which exports JSON.](images/architecture.svg)
 
 | Part | Responsibility |
 |---|---|
 | [`src/policy-engine`](../src/policy-engine/index.js) | Validates configurations. Maps a classification and rating to ALLOW, REVIEW or BLOCK. |
 | [`src/approval-controls`](../src/approval-controls/index.js) | Holds one open review and resolves it once: executed, denied, expired or cancelled. |
 | [`src/audit-log`](../src/audit-log/index.js) | Records events, builds the export and checks an export for contradictions. |
-| [`demo/src`](../demo/src) | Page template, styles and behavior. |
+| `demo/src` | Page template, styles and behavior. |
 | [`scripts/build-demo.js`](../scripts/build-demo.js) | Inlines the modules and example data into `demo/index.html`. |
 
 ## Order of evaluation
